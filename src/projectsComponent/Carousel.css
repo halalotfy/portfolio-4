@@ -1,0 +1,185 @@
+.coverflow {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: default;
+
+}
+
+.coverflow .track {
+    position: relative;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    margin-top: 60px;
+}
+
+.coverflow .card {
+    position: absolute;
+    width: 300px;
+    height: auto;
+
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.coverflow .card.special {
+    width: 420px;
+    height: auto;
+}
+
+
+.coverflow .card img,
+.coverflow .card video {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+
+.coverflow .card.active {
+    box-shadow: 10px 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.coverflow .card.special video {
+    align-self: center;
+}
+
+.coverflow .card.special.vid-special.active {
+    align-self: center;
+    width: 550px;
+
+}
+
+
+
+.coverflow .nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--color-primary);
+    border: none;
+    font-size: 35px;
+    cursor: pointer;
+    z-index: 20;
+
+    height: 60px;
+    width: 60px;
+
+    color: var(--color-bg);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.coverflow .nav.left {
+    left: -0px;
+
+}
+
+.coverflow .nav.right {
+    right: -0px;
+}
+
+@media (max-width: 1024px) {
+    .coverflow .nav {
+        height: 50px;
+        width: 50px;
+        font-size: 30px;
+    }
+
+    .coverflow .card.special.vid-special.active {
+
+        width: 550px;
+
+    }
+
+
+}
+
+@media (max-width: 768px) {
+    .coverflow .card {
+        width: 250px;
+    }
+
+    .coverflow .nav {
+        height: 40px;
+        width: 40px;
+        font-size: 25px;
+    }
+
+    .coverflow .track {
+        height: 600px;
+    }
+
+    .coverflow .card.special {
+        width: 330px;
+        height: auto;
+    }
+
+    .coverflow .card.special.vid-special.active {
+        align-self: flex-start;
+        width: 350px;
+    }
+
+}
+
+@media (max-width: 932px) and (max-height: 500px) and (orientation: landscape) {
+    .coverflow .card {
+        width: 250px;
+    }
+
+    .coverflow .nav {
+        height: 40px;
+        width: 40px;
+        font-size: 25px;
+    }
+
+    .coverflow .track {
+        height: 500px;
+    }
+
+    .coverflow .card.special {
+        align-content: flex-start;
+        width: 280px;
+        height: auto;
+    }
+
+    .coverflow .card.special.vid-special.active {
+        align-self: flex-start;
+        width: 350px;
+    }
+}
+
+@media (max-width: 480px) {
+    .coverflow .card {
+        width: 250px;
+    }
+
+    .coverflow .nav {
+        height: 40px;
+        width: 40px;
+        font-size: 25px;
+    }
+
+    .coverflow .track {
+        height: 500px;
+    }
+
+    .coverflow .card.special {
+        top: 0;
+        align-self: center;
+
+        width: 240px;
+        height: auto;
+    }
+
+    .coverflow .card.special.vid-special.active {
+        width: 260px;
+    }
+}
